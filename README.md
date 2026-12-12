@@ -45,8 +45,11 @@ print(answer["decision"], answer["approval_rule_ids"])
 # needs_approval ['shift-over-10-hours-needs-manager']
 ```
 
+### Evaluation key
+
 The image includes a shared evaluation key: 30 checks per minute and 2,000 per day across
-all evaluation users. For your own key, contact Nex0 and set it as `VERA_API_KEY`.
+all evaluation users. For your own key with higher limits, write to hello@nex0.tech or
+open an issue here, then run the image with `-e VERA_API_KEY=<your key>`.
 
 ### MCP
 
@@ -58,7 +61,18 @@ docker run --rm -i ghcr.io/chandanisoni1234/vera-aibuilder:0.1.0-mcp --transport
 
 Tool descriptor: `mcp/check_action.tool.json`.
 
-## Request
+## gRPC interface
+
+```proto
+service VeraVerifier {
+  rpc CheckAction (CheckActionRequest) returns (CheckActionResponse);
+}
+```
+
+The full definition is in [`model.proto`](model.proto): proto3, one service, no package,
+no imports, no enums, as AI-Builder requires.
+
+### CheckActionRequest
 
 | Field | Example |
 |---|---|
@@ -84,7 +98,7 @@ A rule refers to a parameter as `{"plan": "set_shift.hours"}` and to a fact as
 mul in forall exists`. Only send the rules that apply to this action. A rule that names a
 parameter the action doesn't have makes the answer `undecided`.
 
-## Response
+### CheckActionResponse
 
 | Field | |
 |---|---|

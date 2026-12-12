@@ -36,7 +36,7 @@ Example from the shift-guard pipeline in the repository. Rules: "no handyman shi
 
 ## Access
 
-The node calls the VERA engine at https://engine.nex0.tech. The image includes a shared evaluation key: 30 checks per minute and 2,000 per day across all evaluation users. Contact Nex0 for your own key and set it as `VERA_API_KEY`. The engine does not store request content.
+The node calls the VERA engine at https://engine.nex0.tech. The image includes a shared evaluation key: 30 checks per minute and 2,000 per day across all evaluation users. For your own key, write to hello@nex0.tech and set it as `VERA_API_KEY`. The engine does not store request content.
 
 Source code and documentation: https://github.com/CHANDANISONI1234/vera-aibuilder
 
