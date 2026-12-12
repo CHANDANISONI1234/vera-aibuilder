@@ -48,7 +48,7 @@ print(answer["decision"], answer["approval_rule_ids"])
 ### Evaluation key
 
 The image includes a shared evaluation key: 30 checks per minute and 2,000 per day across
-all evaluation users. For your own key with higher limits, write to hello@nex0.tech or
+all evaluation users. For your own key with higher limits, write to Ujjwal at ujjwal.soni@nex0.tech or
 open an issue here, then run the image with `-e VERA_API_KEY=<your key>`.
 
 ### MCP
