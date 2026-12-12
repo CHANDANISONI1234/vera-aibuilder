@@ -1,0 +1,129 @@
+{
+  "name": "check_action",
+  "title": "Check one action against rules",
+  "description": "Ask VERA whether ONE action may run, before running it. VERA checks the action's params and the facts against the rules with a deterministic solver. decision is one of: allow (run it), block (do not run it; blocking_rule_ids say why), needs_approval (ask a human first; approval_rule_ids say which rules), undecided (a fact is missing, facts contradict each other, or a rule names a param the action does not have: treat as not allowed) or error (no answer; do not run it). Rules are VERA rules; \"effect\": \"block\" (default) or \"ask\". A rule refers to a param as {\"plan\": \"<action_type>.<param>\"} and to a fact as {\"fact\": \"<key>\"}. Values are bare true/false, integers or strings, or {\"type\", \"value\"} objects for money ({\"amount_minor\": 1999, \"currency\": \"EUR\"}), timestamp (RFC 3339 with an offset) and duration (seconds). Floats are refused.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "action_type": {
+        "description": "The kind of action, e.g. set_shift (letters, digits, _).",
+        "type": "string"
+      },
+      "params": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "The action's params: name -> value, e.g. {\"hours\": 11}."
+      },
+      "facts": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Facts about the world: key -> value, e.g. {\"worker.certified\": true}."
+      },
+      "rules": {
+        "anyOf": [
+          {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "VERA rules, each with rule_id, constraint and optional effect."
+      },
+      "request_id": {
+        "default": "",
+        "description": "Optional id echoed back; generated when empty.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action_type"
+    ]
+  },
+  "outputSchema": {
+    "properties": {
+      "request_id": {
+        "type": "string"
+      },
+      "decision": {
+        "type": "string"
+      },
+      "reason_code": {
+        "type": "string"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "blocking_rule_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "approval_rule_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "engine_verdicts": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "error_code": {
+        "type": "string"
+      },
+      "error_message": {
+        "type": "string"
+      },
+      "rule_set_hash": {
+        "type": "string"
+      },
+      "latency_ms": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "request_id",
+      "decision",
+      "reason_code",
+      "explanation",
+      "blocking_rule_ids",
+      "approval_rule_ids",
+      "engine_verdicts",
+      "error_code",
+      "error_message",
+      "rule_set_hash",
+      "latency_ms"
+    ],
+    "type": "object"
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  }
+}

@@ -1,0 +1,16 @@
+VERA verifier - AI-Builder and MCP wrapper
+Copyright 2026 Nex0
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is a thin client for the VERA rule-checking engine. The engine is a separate,
+proprietary service reached over HTTP; no engine code is included in this product.
+
+This product depends on, but does not include in source form, the following
+open-source packages (installed from PyPI at build time):
+  - grpcio, grpcio-tools (Apache License 2.0)
+  - protobuf (BSD 3-Clause License)
+  - httpx, httpcore (BSD 3-Clause License)
+  - fastmcp (Apache License 2.0), mcp (MIT License) - MCP tool node only
+Container images are based on the official python:3.12-slim image (Debian packages
+under their respective licenses; CPython under the PSF License).

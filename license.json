@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/acumos/license-manager/master/license-manager-client-library/src/main/resources/schema/1.0.0/license-profile.json",
+  "keyword": "Apache-2.0",
+  "licenseName": "Apache License 2.0",
+  "intro": "The VERA verifier AI-Builder wrapper is open source. It calls a hosted VERA engine over HTTPS; the engine itself is a separate, proprietary service and is not part of this component.",
+  "copyright": {
+    "year": 2026,
+    "company": "Nex0",
+    "suffix": "Licensed under the Apache License, Version 2.0"
+  },
+  "softwareType": "Rule verification component (gRPC)",
+  "companyName": "Nex0",
+  "additionalInfo": "https://www.apache.org/licenses/LICENSE-2.0",
+  "rtuRequired": false
+}

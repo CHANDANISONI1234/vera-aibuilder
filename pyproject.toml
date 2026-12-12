@@ -1,0 +1,63 @@
+[project]
+name = "vera-aibuilder-wrapper"
+version = "0.1.0"
+description = "Open-source AI-Builder / MCP wrapper that asks a VERA rule-checking engine whether one action may run"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+# The base install is the tiny client SDK (vera_verifier_client): gRPC stubs only.
+dependencies = [
+    "grpcio==1.85.4",
+    "protobuf==7.36.2",
+]
+
+[project.optional-dependencies]
+# The gRPC node (port 8061) and its web page (port 8062).
+server = ["httpx==0.28.1"]
+# The MCP tool node (stdio and streamable HTTP).
+mcp = ["httpx==0.28.1", "fastmcp==4.2.6"]
+
+[project.scripts]
+vera-verifier = "vera_verifier.__main__:main"
+vera-verifier-mcp = "vera_verifier.mcp_server:main"
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "pytest-asyncio==1.2.0",
+    "grpcio-tools==1.85.4",
+    "ruff==0.14.5",
+]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vera_verifier", "src/vera_verifier_client"]
+
+[tool.uv]
+# Only resolve packages that have been on PyPI for at least two weeks.
+exclude-newer = "2026-11-28T00:00:00Z"
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+exclude = ["src/vera_verifier_client/_proto"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The page template and test tables read better unwrapped.
+"src/vera_verifier/webui.py" = ["E501"]
+"tests/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+asyncio_mode = "auto"
+markers = ["integration: needs a running engine (set VERA_INTEGRATION=1 and VERA_ENGINE_URL)"]

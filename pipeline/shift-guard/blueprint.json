@@ -1,0 +1,32 @@
+{
+  "name": "vera-shift-guard",
+  "version": "0.1.0",
+  "description": "Reference pipeline: a planner proposes a handyman shift; the VERA verifier node answers allow / needs_approval / block / undecided before the shift is booked. Shape follows the Graphene blueprint.json that the AI-Builder Design Studio generates; the Design Studio writes the real one (image and proto URIs are assigned at onboarding).",
+  "input_ports": [
+    {
+      "container_name": "veraverifier1",
+      "operation_signature": {"operation_name": "CheckAction"}
+    }
+  ],
+  "nodes": [
+    {
+      "container_name": "veraverifier1",
+      "node_type": "MLModel",
+      "image": "<registry>/vera-aibuilder-wrapper:0.1.0",
+      "proto_uri": "<assigned at onboarding>/model.proto",
+      "operation_signature_list": [
+        {
+          "operation_signature": {
+            "operation_name": "CheckAction",
+            "input_message_name": "CheckActionRequest",
+            "output_message_name": "CheckActionResponse",
+            "input_message_stream": false,
+            "output_message_stream": false
+          },
+          "connected_to": []
+        }
+      ]
+    }
+  ],
+  "probeIndicator": [{"value": "false"}]
+}

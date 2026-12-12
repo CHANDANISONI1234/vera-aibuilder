@@ -1,0 +1,38 @@
+// VERA verifier node for the AIoD AI-Builder (Eclipse Graphene).
+// Copyright 2026 Nex0. SPDX-License-Identifier: Apache-2.0
+//
+// Graphene rules: self-contained, proto3, no package, no imports, no enums.
+// JSON-shaped inputs travel as strings (google.protobuf.Struct would need an import).
+//
+// decision:    "allow" | "block" | "needs_approval" | "undecided" | "error"
+// params_json: JSON object, param name -> value; a value is a bare bool / integer /
+//              string, or {"type": "bool|int|string|money|timestamp|duration", "value": ...}
+// facts_json:  JSON object, fact key -> value (same value forms)
+// rules_json:  JSON array of VERA rules; each may carry "effect": "block" (default) | "ask"
+syntax = "proto3";
+
+message CheckActionRequest {
+  string request_id = 1;
+  string action_type = 2;
+  string params_json = 3;
+  string facts_json = 4;
+  string rules_json = 5;
+}
+
+message CheckActionResponse {
+  string request_id = 1;
+  string decision = 2;
+  string reason_code = 3;
+  string explanation = 4;
+  repeated string blocking_rule_ids = 5;
+  repeated string approval_rule_ids = 6;
+  string engine_verdicts_json = 7;
+  string error_code = 8;
+  string error_message = 9;
+  string rule_set_hash = 10;
+  int32 latency_ms = 11;
+}
+
+service VeraVerifier {
+  rpc CheckAction (CheckActionRequest) returns (CheckActionResponse);
+}

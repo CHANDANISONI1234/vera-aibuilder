@@ -1,0 +1,24 @@
+[
+  {
+    "rule_id": "shift-at-most-12-hours",
+    "effect": "block",
+    "category": "people",
+    "message": "No handyman shift longer than 12 hours",
+    "constraint": {
+      "op": "le",
+      "left": {"plan": "set_shift.hours"},
+      "right": {"const": {"type": "int", "value": 12}}
+    }
+  },
+  {
+    "rule_id": "shift-over-10-hours-needs-manager",
+    "effect": "ask",
+    "category": "people",
+    "message": "Shifts over 10 hours need a manager's approval",
+    "constraint": {
+      "op": "le",
+      "left": {"plan": "set_shift.hours"},
+      "right": {"const": {"type": "int", "value": 10}}
+    }
+  }
+]

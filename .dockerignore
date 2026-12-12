@@ -1,0 +1,11 @@
+**/__pycache__
+**/*.pyc
+.venv
+.pytest_cache
+.ruff_cache
+tests
+examples
+pipeline
+scripts
+*.md
+!README.md

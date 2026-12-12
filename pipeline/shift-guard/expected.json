@@ -1,0 +1,32 @@
+{
+  "shift-8h": {
+    "decision": "allow",
+    "blocking_rule_ids": [],
+    "approval_rule_ids": [],
+    "reason_code": "rules_satisfied"
+  },
+  "shift-11h": {
+    "decision": "needs_approval",
+    "blocking_rule_ids": [],
+    "approval_rule_ids": [
+      "shift-over-10-hours-needs-manager"
+    ],
+    "reason_code": "approval_required"
+  },
+  "shift-13h": {
+    "decision": "block",
+    "blocking_rule_ids": [
+      "shift-at-most-12-hours"
+    ],
+    "approval_rule_ids": [
+      "shift-over-10-hours-needs-manager"
+    ],
+    "reason_code": "block_rule_violated"
+  },
+  "shift-hours-missing": {
+    "decision": "undecided",
+    "blocking_rule_ids": [],
+    "approval_rule_ids": [],
+    "reason_code": "plan_key_mismatch"
+  }
+}
