@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13
+
+- The Python client is on PyPI as `vera-verifier-client` 0.1.0, with the MCP tool
+  descriptor inside the package. Built and published by
+  `.github/workflows/publish-client.yml` (`scripts/build_client_dist.sh`, `clients/python/`).
+
 ## 0.1.0 - 2026-12-12
 
 First release.

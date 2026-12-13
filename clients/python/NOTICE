@@ -1,0 +1,8 @@
+vera-verifier-client - Python client for the VERA Verifier
+Copyright 2026 Nex0
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It depends on, but does not include, the following open-source packages:
+  - grpcio (Apache License 2.0)
+  - protobuf (BSD 3-Clause License)

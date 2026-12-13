@@ -1,0 +1,40 @@
+# The vera-verifier-client package on PyPI: only the small client in src/vera_verifier_client
+# plus the MCP tool descriptor. scripts/build_client_dist.sh puts the files in place and builds.
+[project]
+name = "vera-verifier-client"
+version = "0.1.0"
+description = "Python client for the VERA Verifier: check a planned action against your rules before it runs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Nex0 Oy", email = "ujjwal.soni@nex0.tech" }]
+keywords = ["rules", "guardrails", "agents", "mcp", "grpc", "scheduling", "dispatch", "z3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+# Lower bounds match the generated gRPC/protobuf code in _proto.
+dependencies = [
+    "grpcio>=1.85.4",
+    "protobuf>=7.35.1,<8",
+]
+
+[project.urls]
+Source = "https://github.com/CHANDANISONI1234/vera-aibuilder"
+Issues = "https://github.com/CHANDANISONI1234/vera-aibuilder/issues"
+Changelog = "https://github.com/CHANDANISONI1234/vera-aibuilder/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vera_verifier_client"]

@@ -24,7 +24,8 @@ reference pipeline. The VERA engine is a hosted Nex0 service.
 docker run --rm -p 8061:8061 -p 8062:8062 ghcr.io/chandanisoni1234/vera-aibuilder:0.1.0
 ```
 
-Open http://localhost:8062 to try a check in the browser, or call it from Python:
+Open http://localhost:8062 to try a check in the browser, or call it from Python
+(`pip install vera-verifier-client`):
 
 ```python
 from vera_verifier_client import VeraVerifierClient
